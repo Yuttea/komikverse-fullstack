@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KomikVerse — Baca & Upload Manhwa/Manga Mandiri</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="brand">📚 KomikVerse</div>
+    <p class="subtitle">Platform Baca & Upload Manhwa, Manga, & Karya Indie</p>
+  </header>
+
+  <main class="container">
+    <!-- Form Upload Karya Baru (CREATE) -->
+    <section class="upload-section">
+      <h2>Upload Karya Komik Baru</h2>
+      <form id="uploadForm">
+        <div class="form-grid">
+          <input type="text" id="title" placeholder="Judul Komik (min. 3 karakter)" required />
+          <input type="text" id="author" placeholder="Nama Kreator / Author" required />
+          <select id="type" required>
+            <option value="Manhwa">Manhwa</option>
+            <option value="Manga">Manga</option>
+            <option value="Webtoon">Webtoon</option>
+            <option value="Indie">Karya Indie</option>
+          </select>
+          <input type="text" id="genres" placeholder="Genre (pisahkan koma: Action, Fantasy)" required />
+          <input type="number" id="totalChapters" placeholder="Jumlah Chapter" min="1" value="1" required />
+          <input type="url" id="coverUrl" placeholder="URL Cover Gambar (opsional)" />
+        </div>
+        <div class="form-footer">
+          <label class="checkbox-label">
+            <input type="checkbox" id="isCompleted" /> Status Tamat (Completed)
+          </label>
+          <button type="submit" class="btn-primary">+ Publish Karya</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Katalog Komik (READ, UPDATE, DELETE) -->
+    <section class="catalog-section">
+      <div class="catalog-header">
+        <h2>Katalog Komik & Karya Mandiri</h2>
+        <span id="comicCount" class="badge">0 Judul</span>
+      </div>
+      <div id="comicGrid" class="comic-grid"></div>
+    </section>
+  </main>
+
+  <!-- Modal Baca Komik -->
+  <div id="readerModal" class="modal hidden">
+    <div class="modal-content">
+      <button class="close-btn" onclick="closeReader()">✕</button>
+      <h3 id="readerTitle">Judul Komik</h3>
+      <p id="readerMeta" class="meta-text"></p>
+      <div class="reader-canvas">
+        <p>📖 <strong>Mode Baca Pratinjau</strong></p>
+        <p id="readerChapterInfo"></p>
+        <div class="dummy-page">
+          [ Halaman Panel Komik Ditampilkan di Sini ]
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

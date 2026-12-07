@@ -1,0 +1,46 @@
+### 1. GET Semua Komik (200 OK)
+GET http://localhost:3000/comics
+
+### 2. POST Upload Karya Baru (201 Created)
+POST http://localhost:3000/comics
+Content-Type: application/json
+
+{
+  "title": "Legenda Kopi Tengah Malam",
+  "author": "Raihan Dhimas",
+  "type": "Manhwa",
+  "genres": ["Mystery", "Drama"],
+  "totalChapters": 4,
+  "isCompleted": false
+}
+
+### 3. GET Detail Komik by ID (200 OK)
+GET http://localhost:3000/comics/3
+
+### 4. PATCH Update Jumlah Chapter & Status (200 OK)
+PATCH http://localhost:3000/comics/3
+Content-Type: application/json
+
+{
+  "totalChapters": 5,
+  "isCompleted": true
+}
+
+### 5. DELETE Hapus Komik (200 OK)
+DELETE http://localhost:3000/comics/3
+
+### 6. Uji Error NotFoundException (404 Not Found)
+GET http://localhost:3000/comics/999
+
+### 7. Uji Error ConflictException - Duplikat Judul (409 Conflict)
+POST http://localhost:3000/comics
+Content-Type: application/json
+
+{
+  "title": "Solo Leveling: Side Stories",
+  "author": "Test User",
+  "type": "Manhwa",
+  "genres": ["Action"],
+  "totalChapters": 1,
+  "isCompleted": false
+}
