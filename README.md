@@ -10,28 +10,26 @@ KomikVerse adalah aplikasi web *fullstack* yang dibangun menggunakan arsitektur 
 
 ---
 
-## Bukti Implementasi Bab 10 (PostgreSQL & Prisma ORM)
-
 ### 1. Pembuatan Database PostgreSQL (`komikverse_db`)
-![Database PostgreSQL](docs/screenshots/bab10-01-database.png.jpeg)
+![Database PostgreSQL](docs/screenshots/bab10-01-database.jpeg)
 
 ### 2. Migrasi Awal Prisma (`npx prisma migrate dev`)
-![Prisma Migrate](docs/screenshots/bab10-02-migrate.png.jpeg)
+![Prisma Migrate](docs/screenshots/bab10-02-migrate.jpeg)
 
 ### 3. Verifikasi Tabel `Comic` di Prisma Studio
-![Prisma Studio](docs/screenshots/bab10-03-prisma-studio.png.jpeg)
+![Prisma Studio](docs/screenshots/bab10-03-prisma-studio.jpeg)
 
 ### 4. Uji Operasi CRUD Terhubung ke PostgreSQL
-![CRUD PostgreSQL](docs/screenshots/bab10-04-crud-postgres.png.jpeg)
+![CRUD PostgreSQL](docs/screenshots/bab10-04-crud-postgres.jpeg)
 
 ### 5. Uji Persistence Data Setelah Restart Server
-![Persistence Restart](docs/screenshots/bab10-05-persistence-restart.png.jpeg)
+![Persistence Restart](docs/screenshots/bab10-05-persistence-restart.jpeg)
 
 ### 6. Tampilan Antarmuka Desktop
-![Tampilan Desktop](docs/screenshots/bab10-06-desktop.png.jpeg)
+![Tampilan Desktop](docs/screenshots/bab10-06-desktop.jpeg)
 
 ### 7. Tampilan Antarmuka Mobile (Responsive)
-![Tampilan Mobile](docs/screenshots/bab10-07-mobile.png.jpeg)
+![Tampilan Mobile](docs/screenshots/bab10-07-mobile.jpeg)
 
 ## Cara Menjalankan Aplikasi
 1. **Backend:**
