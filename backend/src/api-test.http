@@ -6,11 +6,11 @@ POST http://localhost:3000/comics
 Content-Type: application/json
 
 {
-  "title": "Legenda Kopi Tengah Malam",
-  "author": "Raihan Dhimas",
+  "title": "Wind Breaker",
+  "author": "Yongseok Jo",
   "type": "Manhwa",
-  "genres": ["Mystery", "Drama"],
-  "totalChapters": 4,
+  "genres": ["Action", "Sports", "Romance"],
+  "totalChapters": 553,
   "isCompleted": false
 }
 
