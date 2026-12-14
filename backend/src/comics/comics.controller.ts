@@ -1,13 +1,15 @@
 import {
-  Controller,
-  Get,
-  Post,
   Body,
-  Patch,
-  Param,
+  Controller,
   Delete,
+  Get,
+  Param,
   ParseIntPipe,
+  Patch,
+  Post,
+  UseGuards,
 } from '@nestjs/common';
+import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { ComicsService } from './comics.service';
 import { CreateComicDto } from './dto/create-comic.dto';
 import { UpdateComicDto } from './dto/update-comic.dto';
@@ -17,6 +19,7 @@ export class ComicsController {
   constructor(private readonly comicsService: ComicsService) {}
 
   @Post()
+  @UseGuards(JwtAuthGuard)
   create(@Body() createComicDto: CreateComicDto) {
     return this.comicsService.create(createComicDto);
   }
@@ -32,6 +35,7 @@ export class ComicsController {
   }
 
   @Patch(':id')
+  @UseGuards(JwtAuthGuard)
   update(
     @Param('id', ParseIntPipe) id: number,
     @Body() updateComicDto: UpdateComicDto,
@@ -40,6 +44,7 @@ export class ComicsController {
   }
 
   @Delete(':id')
+  @UseGuards(JwtAuthGuard)
   remove(@Param('id', ParseIntPipe) id: number) {
     return this.comicsService.remove(id);
   }

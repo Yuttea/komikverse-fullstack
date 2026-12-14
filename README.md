@@ -31,6 +31,25 @@ KomikVerse adalah aplikasi web *fullstack* yang dibangun menggunakan arsitektur 
 ### 7. Tampilan Antarmuka Mobile (Responsive)
 ![Tampilan Mobile](docs/screenshots/bab10-07-mobile.jpeg)
 
+## Bab 11 — JWT Authentication, Keamanan Dasar & Integrasi Frontend React
+
+### Fitur Keamanan & Autentikasi
+- **User Model & Password Hashing (`bcrypt`):** Penyimpanan akun pengguna di PostgreSQL melalui Prisma ORM dengan hashing password (`salt rounds = 10`).
+- **JWT Authentication (`@nestjs/jwt` & `Passport`):**
+  - `POST /auth/register`: Registrasi pengguna baru.
+  - `POST /auth/login`: Validasi kredensial dan penerbitan `accessToken` JWT.
+  - `JwtAuthGuard`: Proteksi endpoint privat (`POST /comics`, `PATCH /comics/:id`, `DELETE /comics/:id`) sehingga hanya dapat diakses menggunakan header `Authorization: Bearer <token>`.
+- **HTTP Security Headers (`Helmet`):** Menambahkan header proteksi standar (`Content-Security-Policy`, `Strict-Transport-Security`, `X-Content-Type-Options`, dll.).
+- **Rate Limiting (`@nestjs/throttler`):** Pembatasan percobaan login (`5 request / 60 detik` pada `/auth/login`) untuk mitigasi serangan *brute-force*.
+- **Frontend React (Vite):** Antarmuka interaktif untuk Register, Login, manajemen token JWT di `localStorage`, pengiriman header `Bearer Token`, dan operasi CRUD Komik.
+
+### Bukti Pengujian Bab 11 (`docs/screenshots/`)
+1. `bab11-01-401-unauthorized.jpeg` — Akses endpoint privat tanpa token menghasilkan `401 Unauthorized`.
+2. `bab11-02-login-accesstoken.jpeg` — Response `POST /auth/login` mengembalikan `accessToken` JWT.
+3. `bab11-03-bearer-header.jpeg` — Request ke endpoint privat menyertakan header `Authorization: Bearer <token>`.
+4. `bab11-04-users-hashed.jpeg` — Tabel `User` di Prisma Studio menampilkan password ter-hash (`$2b$10$...`).
+5. `bab11-05-ratelimit-helmet.jpeg` — Pembatasan brute-force login (`429 Too Many Requests`) beserta header keamanan `Helmet`.
+
 ## Cara Menjalankan Aplikasi
 1. **Backend:**
    ```bash
